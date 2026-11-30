@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Plot overlapping spot beams on a work surface and inspect the beam footprint as height and angle change.">
+  <title>Lamp Beam Layout Board</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.mjs" type="module"></script>
+</head>
+<body>
+<main class="lab lamp">
+  <header class="intro"><div><h1>Lamp Beam Layout Board</h1><p>Plot overlapping spot beams on a work surface and inspect the beam footprint as height and angle change.</p></div><a href="https://github.com/netcodermike/lamp-beam-layout-board">Project source ↗</a></header>
+  <div class="workspace">
+    <section class="panel stage" aria-labelledby="stage-title">
+      <h2 id="stage-title">Beam footprints</h2>
+      <svg id="plot" class="plot" viewBox="0 0 720 410" role="img" aria-label="Top-down plan of spot beams and work surface"></svg><dl id="stats" class="stats"></dl><p id="status" aria-live="polite"></p>
+    </section>
+    <section class="panel settings" aria-labelledby="settings-title">
+      <h2 id="settings-title">Spotlight geometry</h2>
+
+        <label>Spotlight<select id="lamp"><option value="0">Mint · left</option><option value="1">Violet · center</option><option value="2">Amber · right</option></select></label>
+        <div class="range-fields">
+        <label>Height <output id="height-value"></output><input id="height" type="range" min=".5" max="4" step=".1"></label>
+        <label>Full beam angle <output id="angle-value"></output><input id="angle" type="range" min="10" max="85" step="1"></label>
+        <label>Tilt from vertical <output id="tilt-value"></output><input id="tilt" type="range" min="0" max="65" step="1"></label>
+        <label>Bearing <output id="bearing-value"></output><input id="bearing" type="range" min="0" max="359" step="1"></label>
+        </div>
+        <div class="actions"><button id="reset" type="button">Reset lights</button></div>
+
+      <details><summary>How it works</summary><p>Each beam is an ideal cone with a sharp edge. Tilting the cone produces an ellipse where it strikes the plane. A highly tilted cone can produce an open footprint. Area percentages use a regular sampling grid across the work surface.</p></details>
+    </section>
+  </div>
+</main>
+</body>
+</html>
