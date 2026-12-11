@@ -12,6 +12,8 @@ Use the controls to inspect and adjust one light at a time. The diagram counts g
 
 Run `python -m http.server 8000` in this directory and open [localhost:8000](http://localhost:8000/). The application uses browser JavaScript with no package installation.
 
+Enable Highlight overlap to shade the parts of the surface that fall inside at least two beams. Unlit reports the area outside every beam.
+
 ## Verify
 
 Run `node --test` with Node.js 22 or newer.

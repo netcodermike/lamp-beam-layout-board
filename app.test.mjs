@@ -30,3 +30,10 @@ test('grid approximates analytic circle area and counts overlap correctly', () =
   close(shared.overlap, solo.covered);
   assert.throws(() => footprint({ ...lamp, angle: 0 }), RangeError);
 });
+
+test('normalizes large bearings and rejects sparse lamp arrays', () => {
+  const properties = { ...lamp, x: 2, y: 1, tilt: 20 };
+  assert.deepEqual(footprint({ ...properties, bearing: Number.MAX_VALUE }),
+    footprint({ ...properties, bearing: Number.MAX_VALUE % 360 }));
+  assert.throws(() => scanCoverage(Array(1)), RangeError);
+});
